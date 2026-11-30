@@ -26,6 +26,6 @@
             return;
         }
 
-        status.textContent = "Login successful. The results dashboard will be added next.";
+        window.location.href = "admin-results.html";
     });
 })();

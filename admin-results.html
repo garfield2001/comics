@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Results | Cell Quest</title>
+    <link rel="stylesheet" href="css/comic-quiz.css" />
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Cell Quest</a>
+        <nav class="site-nav" aria-label="Admin navigation">
+          <button id="logoutButton" class="button-secondary" type="button">Log out</button>
+        </nav>
+      </div>
+    </header>
+    <main class="about" style="max-width: 64rem; margin: 4rem auto;">
+      <div>
+        <p class="eyebrow">Instructor Area</p>
+        <h1>Completed Quiz Results</h1>
+        <p id="resultsStatus" role="status" aria-live="polite">Loading results...</p>
+        <div style="overflow-x: auto;">
+          <table id="resultsTable" hidden>
+            <thead><tr><th>Student</th><th>Overall score</th><th>Percentage</th><th>Submitted</th></tr></thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/admin-results.js"></script>
+  </body>
+</html>
