@@ -22,7 +22,7 @@
         });
 
         if (error) {
-            status.textContent = "Login failed. Check the email and password.";
+            status.textContent = "Login failed: " + error.message;
             return;
         }
 

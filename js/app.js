@@ -1281,7 +1281,11 @@
                 })
             }).then(function (response) {
                 if (!response.ok) {
-                    throw new Error("The completed quiz could not be saved.");
+                    return response.json().catch(function () {
+                        return {};
+                    }).then(function (body) {
+                        throw new Error(body.error || "The completed quiz could not be saved.");
+                    });
                 }
 
                 return response.json();
