@@ -102,6 +102,93 @@ a:focus-visible {
     background: #cbd5e1;
 }
 
+.admin-login-shell {
+    width: min(100%, 480px);
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.admin-login-card {
+    padding: 42px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.admin-login-intro {
+    margin-bottom: 30px;
+}
+
+.admin-login-intro .eyebrow {
+    margin: 0 0 12px;
+}
+
+.admin-login-intro h1 {
+    margin: 0;
+    color: var(--navy);
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+}
+
+.admin-login-intro p:last-child {
+    margin: 14px 0 0;
+    color: var(--muted);
+}
+
+#adminLoginForm {
+    display: grid;
+    gap: 10px;
+}
+
+#adminLoginForm label {
+    margin-top: 8px;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+#adminLoginForm input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--ink);
+    font: inherit;
+}
+
+#adminLoginForm input:focus {
+    outline: 3px solid #bfdbfe;
+    border-color: var(--blue);
+}
+
+.admin-login-button {
+    width: 100%;
+    margin-top: 18px;
+}
+
+#adminLoginStatus {
+    min-height: 24px;
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.admin-back-link {
+    display: inline-block;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.admin-back-link:hover {
+    color: var(--blue);
+}
+
 .is-disabled {
     opacity: 0.45;
     cursor: not-allowed;

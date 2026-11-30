@@ -16,15 +16,20 @@
       </div>
     </header>
 
-    <main class="about" style="max-width: 34rem; margin: 4rem auto">
-      <div>
-        <p class="eyebrow">Instructor Area</p>
-        <h1>Admin Login</h1>
+    <main class="admin-login-shell">
+      <section class="admin-login-card" aria-labelledby="admin-login-title">
+        <div class="admin-login-intro">
+          <p class="eyebrow">Instructor Area</p>
+          <h1 id="admin-login-title">Welcome back.</h1>
+          <p>Sign in to view completed Cell Quest quiz results.</p>
+        </div>
+
         <form id="adminLoginForm" novalidate>
-          <label for="adminEmail">Email</label>
+          <label for="adminEmail">Email address</label>
           <input
             id="adminEmail"
             type="email"
+            placeholder="instructor@example.com"
             autocomplete="username"
             required
           />
@@ -35,10 +40,13 @@
             autocomplete="current-password"
             required
           />
-          <button class="primary-action" type="submit">Log in</button>
+          <button class="primary-action admin-login-button" type="submit">
+            Sign in
+          </button>
           <p id="adminLoginStatus" role="status" aria-live="polite"></p>
         </form>
-      </div>
+        <a class="admin-back-link" href="index.html">← Return to Cell Quest</a>
+      </section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
