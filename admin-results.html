@@ -15,18 +15,26 @@
         </nav>
       </div>
     </header>
-    <main class="about" style="max-width: 64rem; margin: 4rem auto;">
-      <div>
+    <main class="admin-results-shell">
+      <div class="admin-results-heading">
         <p class="eyebrow">Instructor Area</p>
-        <h1>Completed Quiz Results</h1>
-        <p id="resultsStatus" role="status" aria-live="polite">Loading results...</p>
-        <div style="overflow-x: auto;">
-          <table id="resultsTable" hidden>
+        <div class="admin-results-title-row">
+          <div>
+            <h1>Completed Quiz Results</h1>
+            <p class="admin-results-subtitle">Final scores submitted by students.</p>
+          </div>
+          <p id="resultsStatus" class="results-count" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <section class="results-card" aria-label="Completed quiz submissions">
+        <div class="results-table-wrap">
+          <table id="resultsTable">
             <thead><tr><th>Student</th><th>Overall score</th><th>Percentage</th><th>Submitted</th></tr></thead>
             <tbody id="resultsBody"></tbody>
           </table>
         </div>
-      </div>
+      </section>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>

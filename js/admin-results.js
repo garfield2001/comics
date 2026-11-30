@@ -31,11 +31,6 @@
             return;
         }
 
-        if (!payload.submissions.length) {
-            status.textContent = "No completed quizzes yet.";
-            return;
-        }
-
         payload.submissions.forEach(function (submission) {
             const row = document.createElement("tr");
             const score = submission.total_score + "/" + submission.total_questions;
@@ -53,9 +48,8 @@
             body.appendChild(row);
         });
 
-        status.textContent = payload.submissions.length + " completed quiz" +
-            (payload.submissions.length === 1 ? "" : "zes") + ".";
-        table.hidden = false;
+        status.textContent = payload.submissions.length + " completed " +
+            (payload.submissions.length === 1 ? "quiz" : "quizzes");
     }
 
     loadResults().catch(function (error) {
