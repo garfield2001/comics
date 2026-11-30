@@ -1248,15 +1248,50 @@
                 return;
             }
 
-            const persisted = completeEpisode(
-                episode.number,
-                grading.score
-            );
+            const studentName = $("studentName").value.trim();
 
-            setQuizStatus(
-                "All 10 questions have been submitted.",
-                "success"
-            );
+            if (!studentName) {
+                setQuizStatus("Please enter your name before submitting.", "error");
+                $("studentName").focus();
+                return;
+            }
+
+            const submitButton = $("submitQuiz");
+            submitButton.disabled = true;
+            setQuizStatus("Saving your completed quiz...", "success");
+
+            fetch("/.netlify/functions/submit-quiz", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    studentName: studentName,
+                    episode: episode.number,
+                    score: grading.score
+                })
+            }).then(function (response) {
+                if (!response.ok) {
+                    throw new Error("The completed quiz could not be saved.");
+                }
+
+                return response.json();
+            }).then(function () {
+                finishQuizSubmission();
+            }).catch(function (error) {
+                console.error(error);
+                submitButton.disabled = false;
+                setQuizStatus(
+                    "Your quiz was not saved. Check your connection and try again.",
+                    "error"
+                );
+            });
+
+            function finishQuizSubmission() {
+                const persisted = completeEpisode(
+                    episode.number,
+                    grading.score
+                );
+
+                setQuizStatus("All 10 questions have been submitted.", "success");
 
             result.classList.remove("is-error");
 
@@ -1287,6 +1322,7 @@
             );
 
             updateHomeLinks();
+            }
         });
     }
 
