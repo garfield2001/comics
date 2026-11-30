@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instructor Login | Cell Quest</title>
+    <link rel="stylesheet" href="css/comic-quiz.css" />
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Cell Quest</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html">Back to quiz</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="about" style="max-width: 34rem; margin: 4rem auto">
+      <div>
+        <p class="eyebrow">Instructor Area</p>
+        <h1>Admin Login</h1>
+        <form id="adminLoginForm" novalidate>
+          <label for="adminEmail">Email</label>
+          <input
+            id="adminEmail"
+            type="email"
+            autocomplete="username"
+            required
+          />
+          <label for="adminPassword">Password</label>
+          <input
+            id="adminPassword"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <button class="primary-action" type="submit">Log in</button>
+          <p id="adminLoginStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/admin-login.js"></script>
+  </body>
+</html>

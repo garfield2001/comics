@@ -1140,6 +1140,9 @@
         $("quizType").textContent =
             `${typeNames[quiz.type]} • 10 Questions`;
 
+        const isFinalQuiz = episode.number === 8;
+        $("studentNameLabel").hidden = !isFinalQuiz;
+
         let matchingAnswers = null;
 
         if (quiz.type === "matching") {
@@ -1250,9 +1253,15 @@
 
             const studentName = $("studentName").value.trim();
 
-            if (!studentName) {
+            if (isFinalQuiz && !studentName) {
                 setQuizStatus("Please enter your name before submitting.", "error");
                 $("studentName").focus();
+                return;
+            }
+
+            if (!isFinalQuiz) {
+                completeEpisode(episode.number, grading.score);
+                finishQuizSubmission();
                 return;
             }
 
@@ -1265,8 +1274,10 @@
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     studentName: studentName,
-                    episode: episode.number,
-                    score: grading.score
+                    scores: Object.assign({}, readProgress().scores, { 8: grading.score }),
+                    totalScore: Object.values(
+                        Object.assign({}, readProgress().scores, { 8: grading.score })
+                    ).reduce((total, score) => total + score, 0)
                 })
             }).then(function (response) {
                 if (!response.ok) {
@@ -1275,6 +1286,7 @@
 
                 return response.json();
             }).then(function () {
+                completeEpisode(episode.number, grading.score);
                 finishQuizSubmission();
             }).catch(function (error) {
                 console.error(error);
@@ -1286,10 +1298,7 @@
             });
 
             function finishQuizSubmission() {
-                const persisted = completeEpisode(
-                    episode.number,
-                    grading.score
-                );
+                const persisted = true;
 
                 setQuizStatus("All 10 questions have been submitted.", "success");
 

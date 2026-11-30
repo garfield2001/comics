@@ -34,14 +34,14 @@ exports.handler = async (event) => {
   }
 
   const studentName = String(payload.studentName || "").trim();
-  const episode = Number(payload.episode);
-  const score = Number(payload.score);
+  const scores = payload.scores;
+  const totalScore = Number(payload.totalScore);
 
   if (!studentName || studentName.length > 100) {
     return response(400, { error: "Please provide a valid name." });
   }
 
-  if (![2, 4, 6, 8].includes(episode) || !Number.isInteger(score) || score < 0 || score > 10) {
+  if (!scores || typeof scores !== "object" || !Number.isInteger(totalScore) || totalScore < 0 || totalScore > 40) {
     return response(400, { error: "Invalid quiz submission." });
   }
 
@@ -55,9 +55,9 @@ exports.handler = async (event) => {
     },
     body: JSON.stringify({
       student_name: studentName,
-      episode,
-      score,
-      total_questions: 10,
+      scores,
+      total_score: totalScore,
+      total_questions: 40,
     }),
   });
 

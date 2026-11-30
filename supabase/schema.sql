@@ -2,9 +2,9 @@
 create table if not exists public.quiz_submissions (
   id uuid primary key default gen_random_uuid(),
   student_name text not null check (char_length(trim(student_name)) between 1 and 100),
-  episode integer not null check (episode in (2, 4, 6, 8)),
-  score integer not null check (score between 0 and 10),
-  total_questions integer not null default 10 check (total_questions = 10),
+  scores jsonb not null,
+  total_score integer not null check (total_score between 0 and 40),
+  total_questions integer not null default 40 check (total_questions = 40),
   submitted_at timestamptz not null default now()
 );
 
