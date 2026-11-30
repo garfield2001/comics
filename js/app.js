@@ -1267,6 +1267,9 @@
 
             const submitButton = $("submitQuiz");
             submitButton.disabled = true;
+            submitButton.textContent = "Saving...";
+            result.textContent = "Saving your completed quiz...";
+            result.classList.remove("is-error");
             setQuizStatus("Saving your completed quiz...", "success");
 
             fetch("/.netlify/functions/submit-quiz", {
@@ -1295,8 +1298,11 @@
             }).catch(function (error) {
                 console.error(error);
                 submitButton.disabled = false;
+                submitButton.textContent = "Submit Answers";
+                result.textContent = error.message;
+                result.classList.add("is-error");
                 setQuizStatus(
-                    "Your quiz was not saved. Check your connection and try again.",
+                    "Your quiz was not saved. Please try again.",
                     "error"
                 );
             });
@@ -1305,6 +1311,8 @@
                 const persisted = true;
 
                 setQuizStatus("All 10 questions have been submitted.", "success");
+                submitButton.textContent = "Submitted";
+                submitButton.disabled = true;
 
             result.classList.remove("is-error");
 

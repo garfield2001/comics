@@ -49,7 +49,6 @@ exports.handler = async (event) => {
     method: "POST",
     headers: {
       apikey: serviceRoleKey,
-      Authorization: `Bearer ${serviceRoleKey}`,
       "Content-Type": "application/json",
       Prefer: "return=minimal",
     },

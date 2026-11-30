@@ -15,7 +15,8 @@ exports.handler = async (event) => {
 
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const token = (event.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  const authorization = event.headers.authorization || event.headers.Authorization || "";
+  const token = authorization.replace(/^Bearer\s+/i, "");
 
   if (!supabaseUrl || !serviceRoleKey || !token) {
     return response(401, { error: "You must be logged in." });
@@ -25,11 +26,15 @@ exports.handler = async (event) => {
     headers: { apikey: serviceRoleKey, Authorization: "Bearer " + token },
   });
 
-  if (!userResponse.ok) return response(401, { error: "Your login session has expired." });
+  if (!userResponse.ok) {
+    const authError = await userResponse.text();
+    console.error("Supabase session verification failed", authError);
+    return response(401, { error: "Dashboard authentication failed. Please log in again." });
+  }
 
   const resultsResponse = await fetch(
     supabaseUrl + "/rest/v1/quiz_submissions?select=student_name,total_score,total_questions,submitted_at&order=submitted_at.desc",
-    { headers: { apikey: serviceRoleKey, Authorization: "Bearer " + serviceRoleKey } }
+    { headers: { apikey: serviceRoleKey } }
   );
 
   if (!resultsResponse.ok) {
