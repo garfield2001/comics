@@ -61,8 +61,12 @@ exports.handler = async (event) => {
   });
 
   if (!result.ok) {
-    console.error("Supabase submission failed", await result.text());
-    return response(502, { error: "Could not save the quiz submission." });
+    const databaseError = await result.text();
+    console.error("Supabase submission failed", databaseError);
+    return response(502, {
+      error: "Could not save the quiz submission.",
+      details: databaseError,
+    });
   }
 
   return response(201, { saved: true });

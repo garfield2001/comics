@@ -1287,7 +1287,7 @@
                     return response.json().catch(function () {
                         return {};
                     }).then(function (body) {
-                        throw new Error(body.error || "The completed quiz could not be saved.");
+                        throw new Error(body.details || body.error || "The completed quiz could not be saved.");
                     });
                 }
 
